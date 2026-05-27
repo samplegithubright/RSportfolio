@@ -384,25 +384,27 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ----------------------------------------------------
-   Home Page - Hero Section
+   Home Page - Animated Hero Section (Themed)
 ------------------------------------------------------- */
 .hero {
-    min-height: calc(85vh - var(--header-height));
+    min-height: calc(90vh - var(--header-height));
     display: flex;
     align-items: center;
-    padding: 80px 0;
+    padding: 100px 0 160px 0; /* Extra bottom padding for curved mask */
     position: relative;
     overflow: hidden;
+    background: linear-gradient(135deg, #07152b 0%, #030a17 50%, #01040a 100%);
+    color: #ffffff;
 }
 
 .hero-glow-1 {
     position: absolute;
     top: -10%;
     left: -10%;
-    width: 50vw;
-    height: 50vw;
-    background: radial-gradient(circle, var(--color-scrap-glow) 0%, transparent 70%);
-    z-index: -1;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(29, 78, 216, 0.28) 0%, transparent 70%);
+    z-index: 1;
     pointer-events: none;
 }
 
@@ -410,18 +412,55 @@ h1, h2, h3, h4, h5, h6 {
     position: absolute;
     bottom: -10%;
     right: -10%;
-    width: 50vw;
-    height: 50vw;
-    background: radial-gradient(circle, var(--color-rcc-glow) 0%, transparent 70%);
-    z-index: -1;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(225, 29, 72, 0.18) 0%, transparent 70%);
+    z-index: 1;
     pointer-events: none;
 }
 
 .hero-grid {
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: 1.15fr 0.85fr;
     gap: 60px;
     align-items: center;
+    position: relative;
+    z-index: 3;
+}
+
+/* Entrance Animations for Hero Text */
+@keyframes heroTextSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroTextSlideDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-subtitle {
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 15px;
+    display: inline-block;
+    color: #fb7185; /* Vibrant Coral Red for theme contrast */
+    opacity: 0;
+    animation: heroTextSlideDown 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.1s forwards;
 }
 
 .hero-content h1 {
@@ -429,104 +468,154 @@ h1, h2, h3, h4, h5, h6 {
     line-height: 1.15;
     margin-bottom: 24px;
     letter-spacing: -1px;
+    color: #ffffff;
+    opacity: 0;
+    animation: heroTextSlideUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.25s forwards;
 }
 
 .hero-content h1 span.accent-gradient {
-    background: linear-gradient(135deg, var(--color-scrap-hover) 0%, var(--color-rcc-hover) 100%);
+    background: linear-gradient(135deg, #fb7185 0%, #60a5fa 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .hero-content p {
     font-size: 1.15rem;
-    color: var(--color-text-secondary);
+    color: rgba(255, 255, 255, 0.82);
     margin-bottom: 40px;
     max-width: 540px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: heroTextSlideUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.4s forwards;
 }
 
 .hero-actions {
     display: flex;
     gap: 16px;
     flex-wrap: wrap;
+    opacity: 0;
+    animation: heroTextSlideUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.55s forwards;
 }
 
-/* Hero Media Showcase */
-.hero-showcase {
+.hero .btn-outline {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.hero .btn-outline:hover {
+    border-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.hero-visual {
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.showcase-bg-box {
-    position: absolute;
-    width: 105%;
-    height: 105%;
-    border: 2px dashed rgba(255, 255, 255, 0.05);
-    border-radius: var(--border-radius-lg);
-    z-index: 1;
-}
-
-.showcase-card {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius-md);
-    padding: 30px;
-    z-index: 2;
-    box-shadow: var(--box-shadow);
+.triangle-svg {
     width: 100%;
+    height: auto;
+    max-height: 520px;
+    overflow: visible;
 }
 
-.showcase-division {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 20px;
-    border-radius: var(--border-radius-sm);
-    background-color: rgba(15, 23, 42, 0.02);
-    transition: all var(--transition-speed) ease;
+.decor-stripes {
+    position: absolute;
+    right: 42%;
+    top: 15%;
+    width: 120px;
+    height: 80px;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(29, 78, 216, 0.28),
+        rgba(29, 78, 216, 0.28) 4px,
+        transparent 4px,
+        transparent 8px
+    );
+    z-index: 2;
+    transform: skewX(-20deg);
 }
 
-.showcase-division:not(:last-child) {
-    margin-bottom: 20px;
+.decor-diagonal-line {
+    position: absolute;
+    right: 15%;
+    top: 50%;
+    width: 250px;
+    height: 2px;
+    background: rgba(225, 29, 72, 0.32);
+    transform: rotate(-35deg);
+    z-index: 2;
 }
 
-.showcase-division:hover {
-    background-color: rgba(15, 23, 42, 0.04);
+/* Triangle Cards Load/Refesh Drop-in Animation */
+@keyframes triEntry {
+    0% {
+        opacity: 0;
+        transform: translateY(-200px) scale(0.6);
+    }
+    60% {
+        opacity: 0.9;
+        transform: translateY(15px) scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
-.showcase-icon {
-    width: 60px;
-    height: 60px;
-    border-radius: var(--border-radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.8rem;
-    flex-shrink: 0;
+.tri-shape {
+    opacity: 0;
+    transform-origin: center;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+    cursor: pointer;
 }
 
-.showcase-icon.scrap {
-    background-color: var(--color-scrap-glow);
-    color: var(--color-scrap);
-    border: 1px solid rgba(234, 88, 12, 0.2);
+@keyframes float1 {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(0.5deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
 }
 
-.showcase-icon.rcc {
-    background-color: var(--color-rcc-glow);
-    color: var(--color-rcc);
-    border: 1px solid rgba(13, 148, 136, 0.2);
+@keyframes float2 {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(8px) rotate(-0.5deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
 }
 
-.showcase-info h3 {
-    font-size: 1.25rem;
-    margin-bottom: 6px;
+@keyframes float3 {
+    0% { transform: translateX(0px) translateY(0px); }
+    50% { transform: translateX(5px) translateY(-5px); }
+    100% { transform: translateX(0px) translateY(0px); }
 }
 
-.showcase-info p {
-    font-size: 0.9rem;
-    color: var(--color-text-secondary);
+/* Apply Entry and Float Animation with Stagger delays */
+.tri-yellow {
+    animation: triEntry 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards, 
+               float1 6s ease-in-out infinite 1.4s;
 }
+
+.tri-green-small {
+    animation: triEntry 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s forwards, 
+               float2 5s ease-in-out infinite 1.55s;
+}
+
+.tri-green-medium {
+    animation: triEntry 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s forwards, 
+               float3 7s ease-in-out infinite 1.7s;
+}
+
+.tri-blue {
+    animation: triEntry 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.65s forwards, 
+               float1 8s ease-in-out infinite 1.85s;
+}
+
+.tri-shape:hover {
+    transform: scale(1.06) translate(-10px, -5px) !important;
+    filter: drop-shadow(10px 15px 15px rgba(2, 6, 23, 0.9));
+}
+
 
 /* ----------------------------------------------------
    Home Page - Quick Core Divisions (Split)
@@ -1656,5 +1745,270 @@ textarea.form-control {
     .circular-economy-grid {
         grid-template-columns: 1fr;
         gap: 50px;
+    }
+}
+
+/* Reusable Network Canvas utility */
+.network-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Canvas specifically in hero should sit behind content but above background glows */
+.hero .network-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-grid {
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 1024px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        text-align: center;
+    }
+    .hero-content {
+        margin: 0 auto;
+    }
+}
+
+/* Scroll Reveal Animations */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Delay modifiers for scroll reveal items in grids */
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* Curved Separator Styling */
+.hero-separator {
+    position: absolute;
+    bottom: -1px; /* Align precisely with bottom edge */
+    left: 0;
+    width: 100%;
+    height: 70px; /* control curve height scale */
+    line-height: 0;
+    z-index: 4;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hero-separator svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ----------------------------------------------------
+   Work Carousel Section Styling
+------------------------------------------------------- */
+/* ----------------------------------------------------
+   Work Carousel Section Styling (Dark Blue Theme)
+------------------------------------------------------- */
+.work-carousel-section {
+    padding: 100px 0;
+    background: linear-gradient(135deg, #091a36 0%, #030d22 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.work-carousel-section .section-title {
+    color: #ffffff;
+}
+
+.work-carousel-section .section-desc {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.work-carousel-section .subtitle-rcc {
+    color: #60a5fa; /* Bright blue pop on dark background */
+}
+
+/* Scroll reveal override: cards come from above */
+.work-carousel-section .reveal-on-scroll {
+    transform: translateY(-40px);
+}
+
+.work-carousel-section .reveal-on-scroll.active {
+    transform: translateY(0);
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    margin-top: 40px;
+}
+
+.carousel-track-wrapper {
+    overflow: hidden;
+    width: 100%;
+    padding: 15px 0;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 30px;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    width: max-content;
+}
+
+.carousel-slide {
+    width: 360px; /* Base slide width */
+    flex-shrink: 0;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.3);
+    transition: all var(--transition-speed) ease;
+}
+
+.carousel-slide:hover {
+    transform: translateY(-8px);
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: rgba(96, 165, 250, 0.4);
+    box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.5), 0 0 15px rgba(96, 165, 250, 0.15);
+}
+
+.slide-img-box {
+    height: 240px;
+    overflow: hidden;
+    position: relative;
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.slide-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-speed) ease;
+}
+
+.carousel-slide:hover .slide-img-box img {
+    transform: scale(1.08);
+}
+
+.slide-body {
+    padding: 24px;
+}
+
+.slide-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #60a5fa; /* bright tag color */
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: inline-block;
+}
+
+.slide-title {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+    color: #ffffff;
+    font-family: var(--font-heading);
+}
+
+.slide-desc {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* Carousel Control Buttons */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    transition: all var(--transition-speed) ease;
+}
+
+.carousel-btn:hover {
+    background-color: #1d4ed8;
+    color: white;
+    border-color: #1d4ed8;
+    box-shadow: 0 0 15px rgba(29, 78, 216, 0.4);
+}
+
+.carousel-btn-prev {
+    left: -25px;
+}
+
+.carousel-btn-next {
+    right: -25px;
+}
+
+/* Responsive button offsets on smaller screens */
+@media (max-width: 1280px) {
+    .carousel-btn-prev { left: 10px; }
+    .carousel-btn-next { right: 10px; }
+}
+
+/* Pagination Dots */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+}
+
+.carousel-dot.active {
+    background-color: #3b82f6;
+    transform: scale(1.3);
+}
+
+@media (max-width: 768px) {
+    .carousel-slide {
+        width: 290px; /* Narrower slides on mobile */
+    }
+    .slide-img-box {
+        height: 190px;
     }
 }

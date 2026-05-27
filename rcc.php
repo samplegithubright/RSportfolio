@@ -25,7 +25,10 @@ require_once 'header.php';
             <!-- Product 1: Hume Pipes -->
             <div class="rcc-product-card">
                 <div class="product-img-wrapper">
-                    <img src="images/hume_pipe.jpg" alt="RCC Hume Pipe" style="height: 100%; width: 100%; object-fit: cover;">
+                    <div class="product-img-placeholder">
+                        <i class="fa-solid fa-circle-notch"></i>
+                        <span>RCC Hume Pipe</span>
+                    </div>
                 </div>
                 <div class="product-body">
                     <h3 class="product-title">RCC Hume Pipes (NP2, NP3, NP4)</h3>
@@ -65,7 +68,10 @@ require_once 'header.php';
             <!-- Product 3: Manhole Covers -->
             <div class="rcc-product-card">
                 <div class="product-img-wrapper">
-                    <img src="images/manhole_cover.jpg" alt="RCC Manhole Cover & Frame" style="height: 100%; width: 100%; object-fit: cover;">
+                    <div class="product-img-placeholder">
+                        <i class="fa-solid fa-shapes"></i>
+                        <span>Manhole Cover & Frame</span>
+                    </div>
                 </div>
                 <div class="product-body">
                     <h3 class="product-title">RCC Manhole Covers & Frames</h3>
@@ -85,7 +91,10 @@ require_once 'header.php';
             <!-- Product 4: Drainage U-Drains -->
             <div class="rcc-product-card">
                 <div class="product-img-wrapper">
-                    <img src="images/u_drain.jpg" alt="Precast Concrete U-Drain" style="height: 100%; width: 100%; object-fit: cover;">
+                    <div class="product-img-placeholder">
+                        <i class="fa-solid fa-table-cells-large"></i>
+                        <span>Precast U-Drain</span>
+                    </div>
                 </div>
                 <div class="product-body">
                     <h3 class="product-title">Precast Concrete U-Drains</h3>
@@ -118,26 +127,6 @@ require_once 'header.php';
                     <div class="product-footer">
                         <a href="contact.php?interest=rcc&product=Concrete-Septic-Tank" class="btn btn-rcc"><i class="fa-solid fa-envelope"></i> Inquire</a>
                         <a href="https://wa.me/<?php echo preg_replace('/[^0-9]/', '', WHATSAPP_PHONE); ?>?text=Hello,%20I'm%20interested%20in%20Concrete%20Septic%20Tanks." target="_blank" class="btn btn-outline"><i class="fa-brands fa-whatsapp text-accent-rcc"></i> WhatsApp</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product 6: Precast Concrete Kerbstones -->
-            <div class="rcc-product-card">
-                <div class="product-img-wrapper">
-                    <img src="images/kerbstone.jpg" alt="Precast Concrete Kerbstones" style="height: 100%; width: 100%; object-fit: cover;">
-                </div>
-                <div class="product-body">
-                    <h3 class="product-title">Precast Concrete Kerbstones</h3>
-                    <p class="product-desc">High compressive strength interlocking concrete road kerbs and foot-path channel blocks for highways, streets, and parking layouts.</p>
-                    <div class="product-specs">
-                        <div class="spec-row"><span class="spec-label">Common Sizes:</span><span class="spec-val">300x300mm / 450x150mm</span></div>
-                        <div class="spec-row"><span class="spec-label">Concrete Mix:</span><span class="spec-val">M30 Grade precast casting</span></div>
-                        <div class="spec-row"><span class="spec-label">Standard Code:</span><span class="spec-val">Conforms to IS 5758</span></div>
-                    </div>
-                    <div class="product-footer">
-                        <a href="contact.php?interest=rcc&product=Concrete-Kerbstones" class="btn btn-rcc"><i class="fa-solid fa-envelope"></i> Inquire</a>
-                        <a href="https://wa.me/<?php echo preg_replace('/[^0-9]/', '', WHATSAPP_PHONE); ?>?text=Hello,%20I'm%20interested%20in%20Precast%20Concrete%20Kerbstones." target="_blank" class="btn btn-outline"><i class="fa-brands fa-whatsapp text-accent-rcc"></i> WhatsApp</a>
                     </div>
                 </div>
             </div>
@@ -178,7 +167,7 @@ require_once 'header.php';
                         <td style="padding: 16px 20px;">IS 458 : 2003</td>
                         <td style="padding: 16px 20px;">M-35 to M-40</td>
                         <td style="padding: 16px 20px;">Fe 500 Double Cage</td>
-                        <td style="padding: 16px 20px;">National highways, heavy sewer lines</td>
+                        <td style="padding: 16px 20px;">National highways, heavy se`wer lines</td>
                     </tr>
                     <tr style="border-bottom: 1px solid var(--color-border);">
                         <td style="padding: 16px 20px; font-weight: 600; color: var(--color-text-primary);">Precast Boundary Walls</td>
@@ -196,56 +185,6 @@ require_once 'header.php';
                     </tr>
                 </tbody>
             </table>
-        </div>
-    </div>
-</section>
-
-<!-- Sustainability & Circular Economy Section -->
-<section style="border-top: 1px solid var(--color-border); background-color: var(--color-surface);">
-    <div class="container circular-economy-grid">
-        <!-- Left Column: CSS-based Circular Ecosystem Chart -->
-        <div class="ecosystem-chart-container">
-            <div class="circular-chart">
-                <!-- Center Core -->
-                <div class="chart-core">
-                    <i class="fa-solid fa-arrows-spin core-recycle-icon"></i>
-                    <span class="core-text">RS</span>
-                </div>
-                <!-- Nodes -->
-                <div class="chart-node node-1 bg-accent-scrap" title="Scrap Collection">
-                    <i class="fa-solid fa-dumpster"></i>
-                </div>
-                <div class="chart-node node-2 bg-accent-rcc" title="Civil Construction">
-                    <i class="fa-solid fa-city"></i>
-                </div>
-                <div class="chart-node node-3 bg-accent-scrap" title="Smelting & Recycling">
-                    <i class="fa-solid fa-recycle"></i>
-                </div>
-                <div class="chart-node node-4 bg-accent-rcc" title="Precast Manufacturing">
-                    <i class="fa-solid fa-industry"></i>
-                </div>
-                
-                <!-- Rotating SVG Arrows -->
-                <svg class="chart-arrows-svg" viewBox="0 0 200 200">
-                    <circle cx="100" cy="100" r="70" fill="none" stroke="url(#loop-gradient)" stroke-width="4" stroke-dasharray="10 15 30 15" class="rotating-arrow-path"/>
-                    <defs>
-                        <linearGradient id="loop-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="var(--color-scrap)" />
-                            <stop offset="100%" stop-color="var(--color-rcc)" />
-                        </linearGradient>
-                    </defs>
-                </svg>
-            </div>
-        </div>
-
-        <!-- Right Column: Text Information -->
-        <div class="circular-economy-content">
-            <span class="section-subtitle subtitle-scrap">Our Eco-System Towards</span>
-            <h2 class="section-title" style="margin-bottom: 25px;">Sustainability & Circular Economy</h2>
-            <p style="color: var(--color-text-secondary); font-size: 1.05rem; line-height: 1.7; margin-bottom: 30px;">
-                <strong>RS Enterprises</strong>, with its acute understanding of raw industrial waste and concrete production, has developed sustainable strategies and techniques to manage resources efficiently and cost-efficaciously. By recovering metals and manufacturing durable precast concrete, we actively close the loop of the product life cycle, reducing mining footprints and building a robust circular economy.
-            </p>
-            <a href="about.php" class="btn btn-primary-gradient">Learn More <i class="fa-solid fa-arrow-right"></i></a>
         </div>
     </div>
 </section>

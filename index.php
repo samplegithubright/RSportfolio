@@ -5,11 +5,15 @@ require_once 'header.php';
 
 <!-- Hero Section -->
 <section class="hero">
+    <canvas id="hero-network-canvas" class="network-canvas"></canvas>
     <div class="hero-glow-1"></div>
     <div class="hero-glow-2"></div>
+    <div class="decor-stripes"></div>
+    <div class="decor-diagonal-line"></div>
+    
     <div class="container hero-grid">
         <div class="hero-content">
-            <span class="section-subtitle subtitle-rcc">Industrial Excellence</span>
+            <span class="hero-subtitle">Industrial Excellence</span>
             <h1>High-Strength <span class="accent-gradient">RCC Products</span> & Sustainable <span class="accent-gradient">Scrap Solutions</span></h1>
             <p>We are a leading manufacturing and recycling firm, delivering heavy-duty precast concrete components alongside eco-friendly scrap collection, management, and recycling services.</p>
             <div class="hero-actions">
@@ -18,29 +22,108 @@ require_once 'header.php';
                 <a href="about.php" class="btn btn-outline">Our Story</a>
             </div>
         </div>
-        <div class="hero-showcase">
-            <div class="showcase-bg-box"></div>
-            <div class="showcase-card">
-                <div class="showcase-division">
-                    <div class="showcase-icon scrap">
-                        <i class="fa-solid fa-dumpster"></i>
-                    </div>
-                    <div class="showcase-info">
-                        <h3>Scrap Metal Management</h3>
-                        <p>Buying, sorting, and processing all types of ferrous and non-ferrous metal scrap to support the circular economy.</p>
-                    </div>
-                </div>
-                <div class="showcase-division">
-                    <div class="showcase-icon rcc">
-                        <i class="fa-solid fa-trowel-bricks"></i>
-                    </div>
-                    <div class="showcase-info">
-                        <h3>RCC Concrete Manufacturing</h3>
-                        <p>Providing high-grade, durable reinforced cement concrete pipes, chambers, and boundary walls for structural projects.</p>
-                    </div>
-                </div>
-            </div>
+        
+        <div class="hero-visual">
+            <svg viewBox="0 0 620 540" class="triangle-svg">
+                <defs>
+                    <pattern id="pic-hume-pipe" x="0" y="0" width="1" height="1" patternContentUnits="objectBoundingBox">
+                        <image href="images/hume_pipe.jpg" preserveAspectRatio="xMidYMid slice" width="1" height="1"/>
+                    </pattern>
+                    <pattern id="pic-metal-scrap" x="0" y="0" width="1" height="1" patternContentUnits="objectBoundingBox">
+                        <image href="images/metal_scrap.png" preserveAspectRatio="xMidYMid slice" width="1" height="1"/>
+                    </pattern>
+                    <pattern id="pic-kerbstone" x="0" y="0" width="1" height="1" patternContentUnits="objectBoundingBox">
+                        <image href="images/kerbstone.jpg" preserveAspectRatio="xMidYMid slice" width="1" height="1"/>
+                    </pattern>
+                    <pattern id="pic-wire-scrap" x="0" y="0" width="1" height="1" patternContentUnits="objectBoundingBox">
+                        <image href="images/wire_scrap.png" preserveAspectRatio="xMidYMid slice" width="1" height="1"/>
+                    </pattern>
+                    
+                    <filter id="tri-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feDropShadow dx="8" dy="12" stdDeviation="10" flood-color="#020617" flood-opacity="0.6"/>
+                    </filter>
+                </defs>
+
+                <!-- Background White Circle behind triangles -->
+                <circle cx="270" cy="370" r="140" fill="rgba(255, 255, 255, 0.04)" stroke="rgba(255, 255, 255, 0.22)" stroke-width="2" />
+                <circle cx="270" cy="370" r="165" fill="none" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1" />
+
+                <!-- Background Horizontal Stripes (Pyramid slanted lines on the left of yellow triangle) -->
+                <g stroke="rgba(255, 255, 255, 0.25)" stroke-width="3.5" stroke-linecap="round">
+                    <line x1="280" y1="20" x2="360" y2="20" />
+                    <line x1="250" y1="38" x2="360" y2="38" />
+                    <line x1="220" y1="56" x2="360" y2="56" />
+                    <line x1="190" y1="74" x2="360" y2="74" />
+                    <line x1="160" y1="92" x2="360" y2="92" />
+                    <line x1="130" y1="110" x2="360" y2="110" />
+                    <line x1="100" y1="128" x2="360" y2="128" />
+                    <line x1="70" y1="146" x2="360" y2="146" />
+                    <line x1="100" y1="164" x2="360" y2="164" />
+                    <line x1="130" y1="182" x2="360" y2="182" />
+                    <line x1="160" y1="200" x2="360" y2="200" />
+                    <line x1="190" y1="218" x2="360" y2="218" />
+                    <line x1="220" y1="236" x2="360" y2="236" />
+                    <line x1="250" y1="254" x2="360" y2="254" />
+                    <line x1="280" y1="272" x2="360" y2="272" />
+                </g>
+
+                <!-- Background Decor Slanted Lines -->
+                <g stroke="rgba(255, 255, 255, 0.18)" stroke-width="2" stroke-linecap="round">
+                    <line x1="0" y1="360" x2="600" y2="500" />
+                </g>
+
+                <!-- Honeycomb Hexagonal outlines at bottom-right (in themed red/blue tones) -->
+                <g stroke="rgba(96, 165, 250, 0.45)" stroke-width="1.8" fill="none" class="svg-decor-hexagons">
+                    <!-- Hexagon 1 -->
+                    <polygon points="380,390 401,402.5 401,427.5 380,440 359,427.5 359,402.5" />
+                    <!-- Hexagon 2 -->
+                    <polygon points="422,365 443,377.5 443,402.5 422,415 401,402.5 401,377.5" />
+                    <!-- Hexagon 3 -->
+                    <polygon points="422,415 443,427.5 443,452.5 422,465 401,452.5 401,427.5" />
+                    <!-- Hexagon 4 -->
+                    <polygon points="464,390 485,402.5 485,427.5 464,440 443,427.5 443,402.5" />
+                    <!-- Hexagon 5 -->
+                    <polygon points="464,440 485,452.5 485,477.5 464,490 443,477.5 443,452.5" />
+                    <!-- Hexagon 6 -->
+                    <polygon points="506,415 527,427.5 527,452.5 506,465 485,452.5 485,477.5" />
+                    
+                    <!-- Center dots -->
+                    <circle cx="380" cy="415" r="2.8" fill="rgba(96, 165, 250, 0.75)" stroke="none" />
+                    <circle cx="422" cy="390" r="2.8" fill="rgba(96, 165, 250, 0.75)" stroke="none" />
+                    <circle cx="422" cy="440" r="2.8" fill="rgba(96, 165, 250, 0.75)" stroke="none" />
+                    <circle cx="464" cy="415" r="2.8" fill="rgba(96, 165, 250, 0.75)" stroke="none" />
+                    <circle cx="464" cy="465" r="2.8" fill="rgba(96, 165, 250, 0.75)" stroke="none" />
+                    <circle cx="506" cy="440" r="2.8" fill="rgba(96, 165, 250, 0.75)" stroke="none" />
+                </g>
+
+                <!-- Double Chevrons pointing down (at bottom-left) in theme red -->
+                <g stroke="#f43f5e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" class="svg-decor-arrows">
+                    <polyline points="100,430 110,440 120,430" />
+                    <polyline points="100,442 110,452 120,442" />
+                </g>
+
+                <!-- Floating intersecting right-pointing triangles -->
+                
+                <!-- Triangle 1: Hume Pipe (Top Right - RCC Blue themed) -->
+                <polygon points="360,30 600,190 360,350" fill="url(#pic-hume-pipe)" stroke="#ffffff" stroke-width="7" filter="url(#tri-shadow)" class="tri-shape tri-yellow"/>
+                
+                <!-- Triangle 2: Metal Scrap (Small, upper-left of cluster - Scrap Red themed) -->
+                <polygon points="290,140 400,200 290,260" fill="url(#pic-metal-scrap)" stroke="#ffffff" stroke-width="5" filter="url(#tri-shadow)" class="tri-shape tri-green-small"/>
+
+                <!-- Triangle 3: Kerbstones (Medium, center-left - RCC Blue themed) -->
+                <polygon points="200,160 440,285 200,410" fill="url(#pic-kerbstone)" stroke="#ffffff" stroke-width="7" filter="url(#tri-shadow)" class="tri-shape tri-green-medium"/>
+                
+                <!-- Triangle 4: Wire Scrap (Medium-large, bottom-right of center - Scrap Red themed) -->
+                <polygon points="280,290 480,390 280,490" fill="url(#pic-wire-scrap)" stroke="#ffffff" stroke-width="7" filter="url(#tri-shadow)" class="tri-shape tri-blue"/>
+            </svg>
         </div>
+    </div>
+    
+    <!-- Curved Bottom Separator -->
+    <div class="hero-separator">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path d="M0,80 Q720,20 1440,80 L1440,100 L0,100 Z" fill="var(--color-bg-alt)"></path>
+        </svg>
     </div>
 </section>
 
@@ -55,7 +138,7 @@ require_once 'header.php';
         
         <div class="division-split">
             <!-- Scrap Division Card -->
-            <div class="division-card scrap-div" id="scrap-section">
+            <div class="division-card scrap-div reveal-on-scroll" id="scrap-section">
                 <div class="div-header">
                     <span class="div-badge">Recycling Division</span>
                     <i class="fa-solid fa-recycle div-icon"></i>
@@ -72,7 +155,7 @@ require_once 'header.php';
             </div>
 
             <!-- RCC Division Card -->
-            <div class="division-card rcc-div" id="rcc-section">
+            <div class="division-card rcc-div reveal-on-scroll reveal-delay-1" id="rcc-section">
                 <div class="div-header">
                     <span class="div-badge">Manufacturing Division</span>
                     <i class="fa-solid fa-industry div-icon"></i>
@@ -229,7 +312,7 @@ require_once 'header.php';
         
         <div class="why-grid">
             <!-- Card 1 -->
-            <div class="flip-card theme-blue">
+            <div class="flip-card theme-blue reveal-on-scroll">
                 <div class="flip-card-inner">
                     <!-- Front -->
                     <div class="flip-card-front">
@@ -249,7 +332,7 @@ require_once 'header.php';
             </div>
 
             <!-- Card 2 -->
-            <div class="flip-card theme-red">
+            <div class="flip-card theme-red reveal-on-scroll reveal-delay-1">
                 <div class="flip-card-inner">
                     <!-- Front -->
                     <div class="flip-card-front">
@@ -269,7 +352,7 @@ require_once 'header.php';
             </div>
 
             <!-- Card 3 -->
-            <div class="flip-card theme-blue">
+            <div class="flip-card theme-blue reveal-on-scroll reveal-delay-2">
                 <div class="flip-card-inner">
                     <!-- Front -->
                     <div class="flip-card-front">
@@ -289,7 +372,7 @@ require_once 'header.php';
             </div>
 
             <!-- Card 4 -->
-            <div class="flip-card theme-red">
+            <div class="flip-card theme-red reveal-on-scroll reveal-delay-3">
                 <div class="flip-card-inner">
                     <!-- Front -->
                     <div class="flip-card-front">
@@ -307,6 +390,88 @@ require_once 'header.php';
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Work/Projects Section (Carousel) -->
+<section class="work-carousel-section" id="work-section">
+    <div class="container">
+        <div style="text-align: center; display: flex; flex-direction: column; align-items: center;">
+            <span class="section-subtitle subtitle-rcc">On-Site Gallery</span>
+            <h2 class="section-title">Our Work Showcase</h2>
+            <p class="section-desc">Explore photographs of our latest precast concrete fabrication deliveries and heavy sewage infrastructure projects completed on-site.</p>
+        </div>
+        
+        <div class="carousel-container">
+            <button class="carousel-btn carousel-btn-prev" aria-label="Previous Slide"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="carousel-btn carousel-btn-next" aria-label="Next Slide"><i class="fa-solid fa-chevron-right"></i></button>
+            
+            <div class="carousel-track-wrapper">
+                <div class="carousel-track">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide reveal-on-scroll">
+                        <div class="slide-img-box">
+                            <img src="images/work_manhole_covers.jpg" alt="Precast Concrete Manhole Covers">
+                        </div>
+                        <div class="slide-body">
+                            <span class="slide-tag">RCC Production</span>
+                            <h3 class="slide-title">Concrete Manhole Covers</h3>
+                            <p class="slide-desc">High-load capacity precast concrete cover plates with lifting handles ready for municipal drainage network installation.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide reveal-on-scroll reveal-delay-1">
+                        <div class="slide-img-box">
+                            <img src="images/work_well_installation.jpg" alt="Concrete Well Sinking">
+                        </div>
+                        <div class="slide-body">
+                            <span class="slide-tag">Civil Installation</span>
+                            <h3 class="slide-title">RCC Well Sinking</h3>
+                            <p class="slide-desc">Sinking and placement of precast concrete well cylinder rings for a groundwater drainage reservoir setup.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide reveal-on-scroll reveal-delay-2">
+                        <div class="slide-img-box">
+                            <img src="images/work_sewage_tanks.jpg" alt="Septic Tank Rings Installation">
+                        </div>
+                        <div class="slide-body">
+                            <span class="slide-tag">Sewage System</span>
+                            <h3 class="slide-title">Septic Tank Drainage</h3>
+                            <p class="slide-desc">A series of three precast concrete ring systems installed and sealed for residential septic disposal and containment.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide reveal-on-scroll">
+                        <div class="slide-img-box">
+                            <img src="images/work_boundary_fencing.jpg" alt="Compound Boundary Fencing">
+                        </div>
+                        <div class="slide-body">
+                            <span class="slide-tag">Infrastructure</span>
+                            <h3 class="slide-title">Boundary Wire Fencing</h3>
+                            <p class="slide-desc">Installed precast concrete posts with diagonal strut anchors and barbed wire layout for plot securing.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 5 -->
+                    <div class="carousel-slide reveal-on-scroll reveal-delay-1">
+                        <div class="slide-img-box">
+                            <img src="images/work_concrete_rings.jpg" alt="RCC Well Rings Stacked">
+                        </div>
+                        <div class="slide-body">
+                            <span class="slide-tag">Logistics Dispatch</span>
+                            <h3 class="slide-title">Concrete Well Rings</h3>
+                            <p class="slide-desc">Large-diameter precast concrete ring segments loaded and secured onto dispatch trucks for site logistics.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="carousel-dots"></div>
         </div>
     </div>
 </section>
